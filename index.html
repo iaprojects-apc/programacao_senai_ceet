@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cursos SESI SENAI Lagoa 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:    #0D2B55;
+    --blue:    #1565C0;
+    --cyan:    #29B6E8;
+    --green-wa:#25D366;
+    --bg:      #EEF2F7;
+    --surface: #FFFFFF;
+    --card-bg: #1A3460;
+    --text:    #0D2B55;
+    --muted:   #607090;
+    --border:  #D0DAE8;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Barlow', sans-serif; overflow-x: hidden; }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 60%, var(--cyan) 100%);
+    padding: 56px 24px 48px; text-align: center; position: relative; overflow: hidden;
+  }
+  header::before { content:''; position:absolute; width:500px; height:500px; background:rgba(255,255,255,.05); border-radius:50%; top:-200px; left:-100px; pointer-events:none; }
+  header::after  { content:''; position:absolute; width:350px; height:350px; background:rgba(255,255,255,.04); border-radius:50%; bottom:-150px; right:-60px; pointer-events:none; }
+  .badge { display:inline-block; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.3); color:#fff; font-family:'Barlow Condensed',sans-serif; font-size:12px; font-weight:600; letter-spacing:3px; text-transform:uppercase; padding:5px 18px; border-radius:50px; margin-bottom:18px; position:relative; }
+  header h1 { font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:clamp(42px,8vw,80px); color:#fff; letter-spacing:2px; text-transform:uppercase; line-height:1; position:relative; }
+  header h2 { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:clamp(26px,5vw,50px); color:var(--cyan); letter-spacing:2px; text-transform:uppercase; margin-bottom:14px; position:relative; }
+  header p { color:rgba(255,255,255,.75); font-size:15px; margin-bottom:28px; position:relative; }
+  .header-wa { display:inline-flex; align-items:center; gap:9px; background:var(--green-wa); color:#fff; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:16px; letter-spacing:1px; text-transform:uppercase; text-decoration:none; padding:13px 28px; border-radius:6px; position:relative; transition:filter .2s,transform .2s; box-shadow:0 6px 24px rgba(37,211,102,.35); }
+  .header-wa:hover { filter:brightness(1.1); transform:translateY(-2px); }
+
+  /* NAV */
+  .nav-wrap { background:var(--navy); display:flex; justify-content:center; flex-wrap:wrap; gap:4px 6px; padding:14px 16px; }
+  .tab { font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:13px; letter-spacing:1px; text-transform:uppercase; color:rgba(255,255,255,.6); background:transparent; border:1px solid rgba(255,255,255,.2); padding:7px 18px; border-radius:4px; cursor:pointer; transition:all .2s; }
+  .tab:hover { color:#fff; border-color:rgba(255,255,255,.5); }
+  .tab.active { background:#fff; color:var(--navy); border-color:#fff; }
+
+  /* SECTIONS */
+  .month-section { padding:0 20px; max-width:1320px; margin:0 auto; }
+  .month-title { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:13px; letter-spacing:4px; text-transform:uppercase; color:var(--blue); padding:36px 0 12px; display:flex; align-items:center; gap:14px; }
+  .month-title::after { content:''; flex:1; height:2px; background:var(--border); }
+
+  /* GRID */
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:20px; padding-bottom:12px; }
+
+  /* CARD */
+  .card { background:var(--surface); border-radius:10px; overflow:hidden; box-shadow:0 2px 12px rgba(13,43,85,.1); transition:transform .25s,box-shadow .25s; animation:fadeUp .4s both; display:flex; flex-direction:column; }
+  .card:hover { transform:translateY(-4px); box-shadow:0 10px 32px rgba(13,43,85,.18); }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+  .card-head { background:var(--card-bg); padding:16px 20px 14px; }
+  .card-head-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; }
+  .card-head h3 { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:20px; color:#fff; letter-spacing:.5px; text-transform:uppercase; line-height:1.15; flex:1; padding-right:12px; }
+  .hours-badge { background:rgba(255,255,255,.12); color:rgba(255,255,255,.8); font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:13px; letter-spacing:1px; padding:3px 10px; border-radius:4px; white-space:nowrap; margin-top:2px; }
+  .card-subtitle { font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--cyan); }
+  .tag { display:inline-block; font-family:'Barlow Condensed',sans-serif; font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; padding:3px 9px; border-radius:3px; margin-top:8px; }
+  .tag-qual { background:rgba(245,166,35,.18); color:#c07800; border:1px solid rgba(245,166,35,.5); }
+  .tag-tech { background:rgba(232,0,13,.14);   color:#b80009; border:1px solid rgba(232,0,13,.3); }
+  .tag-aper { background:rgba(41,182,232,.14); color:#0b7ea8; border:1px solid rgba(41,182,232,.3); }
+
+  /* TABLE */
+  .card-table { width:100%; border-collapse:collapse; font-size:14px; }
+  .card-table thead tr { background:var(--bg); border-bottom:2px solid var(--border); }
+  .card-table thead th { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); padding:10px 16px; text-align:left; }
+  .card-table thead th:last-child { text-align:right; }
+  .card-table tbody tr { border-bottom:1px solid var(--border); transition:background .15s; }
+  .card-table tbody tr:last-child { border-bottom:none; }
+  .card-table tbody tr:hover { background:#f0f5ff; }
+  .card-table td { padding:11px 16px; color:var(--text); vertical-align:middle; }
+  .card-table td:last-child { text-align:right; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:18px; color:var(--blue); white-space:nowrap; }
+  .card-table td small { display:block; font-size:11px; color:var(--muted); font-weight:400; }
+  .card-table .lbl { font-weight:600; color:var(--navy); }
+
+  /* FOOT */
+  .card-foot { padding:14px 16px; border-top:1px solid var(--border); background:#fafcff; margin-top:auto; }
+  .btn-wa { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; background:var(--green-wa); color:#fff; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:15px; letter-spacing:1px; text-transform:uppercase; text-decoration:none; padding:12px; border-radius:6px; transition:filter .2s,transform .15s; box-shadow:0 3px 12px rgba(37,211,102,.25); }
+  .btn-wa:hover { filter:brightness(1.08); transform:scale(1.01); }
+  .wa-icon { width:18px; height:18px; fill:#fff; flex-shrink:0; }
+
+  /* FOOTER */
+  footer { background:var(--navy); color:rgba(255,255,255,.55); text-align:center; padding:36px 24px 48px; font-size:13px; line-height:2; margin-top:48px; }
+  footer strong { color:#fff; }
+  footer a.link { color:var(--cyan); text-decoration:none; }
+  footer em { color:rgba(255,255,255,.3); font-style:normal; }
+  .footer-wa { display:inline-flex; align-items:center; gap:8px; background:var(--green-wa); color:#fff; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:15px; letter-spacing:1px; text-transform:uppercase; text-decoration:none; padding:12px 26px; border-radius:6px; margin-top:16px; transition:filter .2s; }
+  .footer-wa:hover { filter:brightness(1.1); }
+
+  .card.hidden { display:none; }
+  .month-section.hidden { display:none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">SESI SENAI LAGOA — PORTO VELHO / RO</div>
+  <h1>Programação de Cursos</h1>
+  <h2>Qualificações Profissionais 2026</h2>
+  <p>Av. Rio de Janeiro, 4734 – Bairro Lagoa &nbsp;|&nbsp; Tel.: (69) 3217-9819 &nbsp;|&nbsp; Turmas noturnas</p>
+  <a class="header-wa" href="https://wa.me/message/I4YSP5CYRGURC1" target="_blank" rel="noopener">
+    <svg class="wa-icon" viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.7 3.3 15.7c0 2.3.6 4.5 1.7 6.4L3 29l7.2-2c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm6.4 17.4c-.3.8-1.6 1.5-2.2 1.6-.6.1-1.3.1-2-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.4-5.1-4.6-.1-.2-1-1.4-1-2.6s.6-1.9.9-2.1c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.5.6c-.1.1-.2.2-.1.4.4.7 1 1.4 1.7 1.9.7.5 1.4.8 1.9.9.2.1.3 0 .4-.1l.6-.7c.1-.2.3-.2.5-.1l2 .9c.2.1.3.2.3.3l-.1.5z"/></svg>
+    Fale com o Atendimento
+  </a>
+</header>
+
+<nav class="nav-wrap">
+  <button class="tab active" onclick="filter('todos',this)">Todos</button>
+  <button class="tab" onclick="filter('abril',this)">Abril</button>
+  <button class="tab" onclick="filter('maio',this)">Maio</button>
+  <button class="tab" onclick="filter('junho',this)">Junho</button>
+  <button class="tab" onclick="filter('tecnico',this)">Ensino Técnico</button>
+  <button class="tab" onclick="filter('qualificacao',this)">Qualificação</button>
+  <button class="tab" onclick="filter('aperfeicoamento',this)">Aperfeiçoamento</button>
+</nav>
+
+<div class="month-section" id="sec-abril"><div class="month-title">● Abril 2026</div><div class="grid" id="grid-abril"></div></div>
+<div class="month-section" id="sec-maio"><div class="month-title">● Maio 2026</div><div class="grid" id="grid-maio"></div></div>
+<div class="month-section" id="sec-junho"><div class="month-title">● Junho 2026</div><div class="grid" id="grid-junho"></div></div>
+
+<footer>
+  <strong>SESI SENAI LAGOA</strong><br>
+  Av. Rio de Janeiro, 4734 – Bairro Lagoa, Porto Velho – RO<br>
+  Tel.: (69) 3217-9819 &nbsp;|&nbsp;
+  <a class="link" href="https://portal.fiero.org.br/senai" target="_blank">portal.fiero.org.br/senai</a><br>
+  <em>* Programação sujeita a alteração de datas e valores.</em><br>
+  <a class="footer-wa" href="https://wa.me/message/I4YSP5CYRGURC1" target="_blank" rel="noopener">
+    <svg class="wa-icon" viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.7 3.3 15.7c0 2.3.6 4.5 1.7 6.4L3 29l7.2-2c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm6.4 17.4c-.3.8-1.6 1.5-2.2 1.6-.6.1-1.3.1-2-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.4-5.1-4.6-.1-.2-1-1.4-1-2.6s.6-1.9.9-2.1c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.5.6c-.1.1-.2.2-.1.4.4.7 1 1.4 1.7 1.9.7.5 1.4.8 1.9.9.2.1.3 0 .4-.1l.6-.7c.1-.2.3-.2.5-.1l2 .9c.2.1.3.2.3.3l-.1.5z"/></svg>
+    Converse com o Atendimento SESI SENAI LAGOA
+  </a>
+</footer>
+
+<script>
+const WA = 'https://wa.me/message/I4YSP5CYRGURC1';
+const WA_SVG = `<svg class="wa-icon" viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.7 3.3 15.7c0 2.3.6 4.5 1.7 6.4L3 29l7.2-2c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm6.4 17.4c-.3.8-1.6 1.5-2.2 1.6-.6.1-1.3.1-2-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.4-5.1-4.6-.1-.2-1-1.4-1-2.6s.6-1.9.9-2.1c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.5.6c-.1.1-.2.2-.1.4.4.7 1 1.4 1.7 1.9.7.5 1.4.8 1.9.9.2.1.3 0 .4-.1l.6-.7c.1-.2.3-.2.5-.1l2 .9c.2.1.3.2.3.3l-.1.5z"/></svg>`;
+
+const CURSOS = [
+  // ── ABRIL ──
+  {
+    mes:'abril', tipo:'qualificacao',
+    nome:'Costureiro Sob Medida',
+    horas:'160h', periodo:'27/04 → 26/06/2026',
+    parcelas:[['À Vista','','R$ 990,00'],['Boleto','3x sem juros','R$ 330,00'],['Cartão','10x sem juros','R$ 99,00']]
+  },
+
+  // ── MAIO ──
+  {
+    mes:'maio', tipo:'qualificacao',
+    nome:'Modelagem de Roupas',
+    horas:'160h', periodo:'11/05 → 06/07/2026',
+    parcelas:[['À Vista','','R$ 990,00'],['Boleto','3x sem juros','R$ 330,00'],['Cartão','10x sem juros','R$ 99,00']]
+  },
+  {
+    mes:'maio', tipo:'qualificacao',
+    nome:'Fabricação de Móveis Planejados — Marcenaria Moderna',
+    horas:'160h', periodo:'30/05 → 03/08/2026',
+    parcelas:[['À Vista','','R$ 990,00'],['Boleto','3x sem juros','R$ 330,00'],['Cartão','10x sem juros','R$ 99,00']]
+  },
+  {
+    mes:'maio', tipo:'aperfeicoamento',
+    nome:'Operador de Drone',
+    horas:'40h', periodo:'30/05 → 11/06/2026',
+    parcelas:[['À Vista','','R$ 284,00'],['Cartão','10x sem juros','R$ 28,40']]
+  },
+  {
+    mes:'maio', tipo:'tecnico',
+    nome:'Técnico em Refrigeração e Climatização',
+    horas:'1200h', periodo:'30/05/2026 → 30/11/2027',
+    parcelas:[['À Vista','','R$ 9.648,00'],['Cartão','10x sem juros','R$ 964,00'],['Boleto','18x sem juros','R$ 536,00']]
+  },
+  {
+    mes:'maio', tipo:'tecnico',
+    nome:'Técnico em Segurança do Trabalho',
+    horas:'1200h', periodo:'30/05/2026 → 30/11/2027',
+    parcelas:[['À Vista','','R$ 9.500,00'],['Cartão','10x sem juros','R$ 950,00'],['Boleto','18x sem juros','R$ 527,78']]
+  },
+  {
+    mes:'maio', tipo:'qualificacao',
+    nome:'Fabricação de Bolos Decorados',
+    horas:'160h', periodo:'30/05 → 03/08/2026',
+    parcelas:[['À Vista','','R$ 1.221,00'],['Boleto','3x sem juros','R$ 407,00'],['Cartão','10x sem juros','R$ 122,10']]
+  },
+  {
+    mes:'maio', tipo:'qualificacao',
+    nome:'Mecânico de Manutenção de Refrigeração e Climatização',
+    horas:'160h', periodo:'30/05 → 03/08/2026',
+    parcelas:[['À Vista','','R$ 1.102,00'],['Boleto','3x sem juros','R$ 367,00'],['Cartão','10x sem juros','R$ 110,20']]
+  },
+  {
+    mes:'maio', tipo:'qualificacao',
+    nome:'Mecânico e Manutenção de Motocicleta',
+    horas:'160h', periodo:'30/05 → 03/08/2026',
+    parcelas:[['À Vista','','R$ 1.102,00'],['Boleto','3x sem juros','R$ 367,00'],['Cartão','10x sem juros','R$ 110,20']]
+  },
+  {
+    mes:'maio', tipo:'qualificacao',
+    nome:'Injeção Eletrônica',
+    horas:'160h', periodo:'30/05 → 03/08/2026',
+    parcelas:[['À Vista','','R$ 1.089,00'],['Boleto','3x sem juros','R$ 363,00'],['Cartão','10x sem juros','R$ 108,90']]
+  },
+  {
+    mes:'maio', tipo:'qualificacao',
+    nome:'Marceneiro de Móveis',
+    horas:'160h', periodo:'30/05 → 03/08/2026',
+    parcelas:[['À Vista','','R$ 1.102,00'],['Boleto','3x sem juros','R$ 367,33'],['Cartão','10x sem juros','R$ 110,20']]
+  },
+  {
+    mes:'maio', tipo:'qualificacao',
+    nome:'Mecânico de Manutenção, Suspensão, Direção e Freio',
+    horas:'160h', periodo:'30/05 → 03/08/2026',
+    parcelas:[['À Vista','','R$ 1.080,00'],['Boleto','3x sem juros','R$ 360,00'],['Cartão','10x sem juros','R$ 108,00']]
+  },
+  {
+    mes:'maio', tipo:'qualificacao',
+    nome:'Confeitaria Artística',
+    horas:'160h', periodo:'30/05 → 03/08/2026',
+    parcelas:[['À Vista','','R$ 1.089,00'],['Boleto','3x sem juros','R$ 363,00'],['Cartão','10x sem juros','R$ 108,90']]
+  },
+  {
+    mes:'maio', tipo:'qualificacao',
+    nome:'Sistemas de Ar Condicionado para Arquitetura',
+    horas:'160h', periodo:'30/05 → 03/08/2026',
+    parcelas:[['À Vista','','R$ 1.139,00'],['Boleto','3x sem juros','R$ 379,67'],['Cartão','10x sem juros','R$ 113,90']]
+  },
+
+  // ── JUNHO ──
+  {
+    mes:'junho', tipo:'qualificacao',
+    nome:'Mecânico e Manutenção de Motocicleta',
+    horas:'160h', periodo:'08/06 → 31/07/2026',
+    parcelas:[['À Vista','','R$ 1.102,00'],['Boleto','3x sem juros','R$ 367,00'],['Cartão','10x sem juros','R$ 110,20']]
+  },
+  {
+    mes:'junho', tipo:'qualificacao',
+    nome:'Mecânico de Veículos Pesados — Diesel',
+    horas:'160h', periodo:'08/06 → 31/07/2026',
+    parcelas:[['À Vista','','R$ 1.089,00'],['Boleto','3x sem juros','R$ 363,00'],['Cartão','10x sem juros','R$ 108,90']]
+  },
+];
+
+const TAG = {
+  qualificacao: ['tag-qual','Qualificação Profissional'],
+  tecnico:      ['tag-tech','Ensino Técnico'],
+  aperfeicoamento: ['tag-aper','Aperfeiçoamento Profissional']
+};
+
+function buildCard(c) {
+  const [tagClass, tagLabel] = TAG[c.tipo];
+  const rows = c.parcelas.map(([cond,det,val]) =>
+    `<tr><td class="lbl">${cond}</td><td>${det?`<small>${det}</small>`:''}</td><td>${val}</td></tr>`
+  ).join('');
+  return `
+    <div class="card" data-month="${c.mes}" data-tipo="${c.tipo}">
+      <div class="card-head">
+        <div class="card-head-top">
+          <h3>${c.nome}</h3>
+          <span class="hours-badge">${c.horas}</span>
+        </div>
+        <div class="card-subtitle">${c.periodo} · Noturno</div>
+        <span class="tag ${tagClass}">${tagLabel}</span>
+      </div>
+      <table class="card-table">
+        <thead><tr><th>Condição</th><th>Detalhes</th><th>Valor</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <div class="card-foot">
+        <a class="btn-wa" href="${WA}" target="_blank" rel="noopener">${WA_SVG} Saiba Mais</a>
+      </div>
+    </div>`;
+}
+
+['abril','maio','junho'].forEach(mes => {
+  document.getElementById('grid-' + mes).innerHTML =
+    CURSOS.filter(c => c.mes === mes).map(buildCard).join('');
+});
+
+function filter(type, btn) {
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const MONTHS = ['abril','maio','junho'];
+  document.querySelectorAll('.card').forEach(card => {
+    const m = card.dataset.month, t = card.dataset.tipo;
+    card.classList.toggle('hidden',
+      type !== 'todos' && (MONTHS.includes(type) ? m !== type : t !== type)
+    );
+  });
+  document.querySelectorAll('.month-section').forEach(sec => {
+    if (type === 'todos') { sec.classList.remove('hidden'); return; }
+    const id = sec.id.replace('sec-','');
+    if (MONTHS.includes(type)) { sec.classList.toggle('hidden', id !== type); return; }
+    sec.classList.toggle('hidden', sec.querySelectorAll('.card:not(.hidden)').length === 0);
+  });
+}
+</script>
+</body>
+</html>
