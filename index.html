@@ -110,7 +110,6 @@
 
 <nav class="nav-wrap">
   <button class="tab active" onclick="filter('todos',this)">Todos</button>
-  <button class="tab" onclick="filter('abril',this)">Abril</button>
   <button class="tab" onclick="filter('maio',this)">Maio</button>
   <button class="tab" onclick="filter('junho',this)">Junho</button>
   <button class="tab" onclick="filter('tecnico',this)">Ensino Técnico</button>
@@ -118,7 +117,6 @@
   <button class="tab" onclick="filter('aperfeicoamento',this)">Aperfeiçoamento</button>
 </nav>
 
-<div class="month-section" id="sec-abril"><div class="month-title">● Abril 2026</div><div class="grid" id="grid-abril"></div></div>
 <div class="month-section" id="sec-maio"><div class="month-title">● Maio 2026</div><div class="grid" id="grid-maio"></div></div>
 <div class="month-section" id="sec-junho"><div class="month-title">● Junho 2026</div><div class="grid" id="grid-junho"></div></div>
 
@@ -139,14 +137,6 @@ const WA = 'https://wa.me/message/I4YSP5CYRGURC1';
 const WA_SVG = `<svg class="wa-icon" viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.7 3.3 15.7c0 2.3.6 4.5 1.7 6.4L3 29l7.2-2c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm6.4 17.4c-.3.8-1.6 1.5-2.2 1.6-.6.1-1.3.1-2-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.4-5.1-4.6-.1-.2-1-1.4-1-2.6s.6-1.9.9-2.1c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.5.6c-.1.1-.2.2-.1.4.4.7 1 1.4 1.7 1.9.7.5 1.4.8 1.9.9.2.1.3 0 .4-.1l.6-.7c.1-.2.3-.2.5-.1l2 .9c.2.1.3.2.3.3l-.1.5z"/></svg>`;
 
 const CURSOS = [
-  // ── ABRIL ──
-  {
-    mes:'abril', tipo:'qualificacao',
-    nome:'Costureiro Sob Medida',
-    horas:'160h', periodo:'27/04 → 26/06/2026',
-    parcelas:[['À Vista','','R$ 990,00'],['Boleto','3x sem juros','R$ 330,00'],['Cartão','10x sem juros','R$ 99,00']]
-  },
-
   // ── MAIO ──
   {
     mes:'maio', tipo:'qualificacao',
@@ -159,12 +149,6 @@ const CURSOS = [
     nome:'Fabricação de Móveis Planejados — Marcenaria Moderna',
     horas:'160h', periodo:'30/05 → 03/08/2026',
     parcelas:[['À Vista','','R$ 990,00'],['Boleto','3x sem juros','R$ 330,00'],['Cartão','10x sem juros','R$ 99,00']]
-  },
-  {
-    mes:'maio', tipo:'aperfeicoamento',
-    nome:'Operador de Drone',
-    horas:'40h', periodo:'30/05 → 11/06/2026',
-    parcelas:[['À Vista','','R$ 284,00'],['Cartão','10x sem juros','R$ 28,40']]
   },
   {
     mes:'maio', tipo:'tecnico',
@@ -183,12 +167,6 @@ const CURSOS = [
     nome:'Fabricação de Bolos Decorados',
     horas:'160h', periodo:'30/05 → 03/08/2026',
     parcelas:[['À Vista','','R$ 1.221,00'],['Boleto','3x sem juros','R$ 407,00'],['Cartão','10x sem juros','R$ 122,10']]
-  },
-  {
-    mes:'maio', tipo:'qualificacao',
-    nome:'Mecânico de Manutenção de Refrigeração e Climatização',
-    horas:'160h', periodo:'30/05 → 03/08/2026',
-    parcelas:[['À Vista','','R$ 1.102,00'],['Boleto','3x sem juros','R$ 367,00'],['Cartão','10x sem juros','R$ 110,20']]
   },
   {
     mes:'maio', tipo:'qualificacao',
@@ -276,7 +254,7 @@ function buildCard(c) {
     </div>`;
 }
 
-['abril','maio','junho'].forEach(mes => {
+['maio','junho'].forEach(mes => {
   document.getElementById('grid-' + mes).innerHTML =
     CURSOS.filter(c => c.mes === mes).map(buildCard).join('');
 });
@@ -284,7 +262,7 @@ function buildCard(c) {
 function filter(type, btn) {
   document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  const MONTHS = ['abril','maio','junho'];
+  const MONTHS = ['maio','junho'];
   document.querySelectorAll('.card').forEach(card => {
     const m = card.dataset.month, t = card.dataset.tipo;
     card.classList.toggle('hidden',
