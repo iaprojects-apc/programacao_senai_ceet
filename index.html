@@ -192,24 +192,6 @@ const CURSOS = [
   },
   {
     mes:'maio', tipo:'qualificacao',
-    nome:'Mecânico e Manutenção de Motocicleta',
-    horas:'160h', periodo:'30/05 → 03/08/2026',
-    parcelas:[['À Vista','','R$ 1.102,00'],['Boleto','3x sem juros','R$ 367,00'],['Cartão','10x sem juros','R$ 110,20']]
-  },
-  {
-    mes:'maio', tipo:'qualificacao',
-    nome:'Injeção Eletrônica',
-    horas:'160h', periodo:'30/05 → 03/08/2026',
-    parcelas:[['À Vista','','R$ 1.089,00'],['Boleto','3x sem juros','R$ 363,00'],['Cartão','10x sem juros','R$ 108,90']]
-  },
-  {
-    mes:'maio', tipo:'qualificacao',
-    nome:'Marceneiro de Móveis',
-    horas:'160h', periodo:'30/05 → 03/08/2026',
-    parcelas:[['À Vista','','R$ 1.102,00'],['Boleto','3x sem juros','R$ 367,33'],['Cartão','10x sem juros','R$ 110,20']]
-  },
-  {
-    mes:'maio', tipo:'qualificacao',
     nome:'Mecânico de Manutenção, Suspensão, Direção e Freio',
     horas:'160h', periodo:'30/05 → 03/08/2026',
     parcelas:[['À Vista','','R$ 1.080,00'],['Boleto','3x sem juros','R$ 360,00'],['Cartão','10x sem juros','R$ 108,00']]
@@ -240,6 +222,27 @@ const CURSOS = [
     horas:'160h', periodo:'08/06 → 31/07/2026',
     parcelas:[['À Vista','','R$ 1.089,00'],['Boleto','3x sem juros','R$ 363,00'],['Cartão','10x sem juros','R$ 108,90']]
   },
+  {
+    mes:'junho', tipo:'qualificacao',
+    nome:'Mecânico de Refrigeração e Climatização Residencial',
+    horas:'160h', periodo:'15/06 → 28/08/2026',
+    codigo:'QUA-MRC-N-0002',
+    parcelas:[['À Vista','','R$ 1.102,00'],['Boleto','3x sem juros','R$ 367,00'],['Cartão','10x sem juros','R$ 110,20']]
+  },
+  {
+    mes:'junho', tipo:'aperfeicoamento',
+    nome:'Operador de Drone',
+    horas:'40h', periodo:'15/06 → 26/06/2026',
+    codigo:'APP-ODD-N-0002',
+    parcelas:[['À Vista','','R$ 284,00'],['Cartão','10x sem juros','R$ 28,40']]
+  },
+  {
+    mes:'junho', tipo:'qualificacao',
+    nome:'Costureiro Sob Medida',
+    horas:'160h', periodo:'15/06 → 28/08/2026',
+    codigo:'QUA-CSM-N-0001',
+    parcelas:[['À Vista','','R$ 990,00'],['Boleto','3x sem juros','R$ 330,00'],['Cartão','10x sem juros','R$ 99,00']]
+  },
 ];
 
 const TAG = {
@@ -260,7 +263,7 @@ function buildCard(c) {
           <h3>${c.nome}</h3>
           <span class="hours-badge">${c.horas}</span>
         </div>
-        <div class="card-subtitle">${c.periodo} · Noturno</div>
+        <div class="card-subtitle">${c.periodo} · Noturno${c.codigo ? ` &nbsp;|&nbsp; ${c.codigo}` : ''}</div>
         <span class="tag ${tagClass}">${tagLabel}</span>
       </div>
       <table class="card-table">
